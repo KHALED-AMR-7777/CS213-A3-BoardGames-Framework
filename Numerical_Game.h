@@ -1,6 +1,4 @@
-//
-// Created by DELL on 12/4/2026.
-//
+
 #pragma once
 #ifndef XO_GAME_NUMERICAL_GAME_H
 #define XO_GAME_NUMERICAL_GAME_H
@@ -38,4 +36,4 @@ class NumericalConsoleUI : public bgf::ConsoleUI<int> {
 
 };
 
-#endif //XO_GAME_NUMERICAL_GAME_H
+#endif 

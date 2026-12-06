@@ -1,18 +1,3 @@
-//
-// Numerical Tic-Tac-Toe (3x3)  -  simple version
-//
-// Rules:
-//   - Player 1 plays the ODD numbers  (1, 3, 5, 7, 9)
-//   - Player 2 plays the EVEN numbers (2, 4, 6, 8)
-//   - Each number can be used only once.
-//   - The first player who makes a line (row, column or diagonal)
-//     of three numbers that add up to exactly 15 wins.
-//
-// How we use the framework's Move<int>:
-//   - The player's symbol (1 or 2) only tells us WHO the player is
-//     (1 = odd player, 2 = even player).
-//   - The number written on the board is the "symbol" inside the Move.
-//
 #include "Numerical_Game.h"
 
 static bool line_sums_to_15(int a, int b, int c) {

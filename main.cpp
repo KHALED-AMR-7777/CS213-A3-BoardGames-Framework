@@ -1,17 +1,4 @@
-//
-// main.cpp  -  FCAI Board Games Menu
-//
-// This file only does 3 things:
-//   1) shows the menu
-//   2) reads the user's choice
-//   3) starts the chosen game
-//
-// Every game is started the same way (that is the point of the framework):
-//   - create the UI      (input / output)
-//   - create the Board   (the rules)
-//   - ask the UI for the 2 players
-//   - give all of them to the GameEngine and call run()
-//
+
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "Numerical_Game.h"
@@ -20,11 +7,6 @@
 #include <limits>
 #include <memory>
 
-// ----------------------------------------------------------------------
-//  One small function for each game
-// ----------------------------------------------------------------------
-
-// Classic X-O  (board of char)
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
@@ -33,7 +15,6 @@ void play_xo() {
     game.run();
 }
 
-// Numerical Tic-Tac-Toe  (board of int)
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();
     auto board = std::make_shared<NumericalBoard>();
@@ -42,7 +23,6 @@ void play_numerical() {
     game.run();
 }
 
-// Memory Tic-Tac-Toe  (board of char)
 void play_memory() {
     auto ui = std::make_shared<MemoryConsoleUI>();
     auto board = std::make_shared<MemoryBoard>();
@@ -51,9 +31,7 @@ void play_memory() {
     game.run();
 }
 
-// ----------------------------------------------------------------------
-//  Show the menu
-// ----------------------------------------------------------------------
+
 void show_menu() {
     std::cout << "\n==============================\n"
               << "     FCAI Board Games Menu\n"
@@ -65,16 +43,13 @@ void show_menu() {
               << "Choose a game: ";
 }
 
-// ----------------------------------------------------------------------
-//  main: show the menu again and again until the user chooses 0
-// ----------------------------------------------------------------------
+
 int main() {
     while (true) {
         show_menu();
 
         int choice;
 
-        // The user typed something that is not a number
         if (!(std::cin >> choice)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
