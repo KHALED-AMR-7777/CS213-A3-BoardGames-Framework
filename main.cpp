@@ -1,10 +1,22 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "FiveByFive_Game.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFive_UI>();
+    auto board = std::make_shared<FiveByFive_Board>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -17,6 +29,7 @@ int main() {
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
+            << "2. 5x5 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -32,6 +45,9 @@ int main() {
         switch (choice) {
         case 1:
             play_xo();
+            break;
+        case 2:
+            play_five_by_five();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
