@@ -242,3 +242,23 @@ FourInARowConsoleUI::get_human_move(const Player<char>& player) {
     }
     return Move<char>(0, col, player.get_symbol());
 }
+
+void FourInARowConsoleUI::display_board_matrix(
+    const std::vector<std::vector<char>>& matrix) const {
+    int rows = matrix.size();
+    int cols = matrix[0].size();
+
+    std::cout << "\n    ";
+    for (int j = 0; j < cols; ++j)
+        std::cout << " " << j << "  ";
+    std::cout << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << "   " << std::string(cols * 4 + 1, '-') << "\n";
+        std::cout << " " << i << " |";
+        for (int j = 0; j < cols; ++j)
+            std::cout << " " << matrix[i][j] << " |";
+        std::cout << "\n";
+    }
+    std::cout << "   " << std::string(cols * 4 + 1, '-') << "\n\n";
+}
