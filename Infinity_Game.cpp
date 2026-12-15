@@ -117,7 +117,7 @@ InfinityConsoleUI::setup_players() {
         std::string name = prompt_player_name(label);
         PlayerType type = prompt_player_type(label);
 
-        if (type == PlayerType::RANDOM)
+        if (type == PlayerType::RANDOM || type == PlayerType::AI)
             players[i] = std::make_shared<RandomPlayer<char>>(name, symbol);
         else
             players[i] = std::make_shared<Player<char>>(
